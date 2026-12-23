@@ -1,0 +1,28 @@
+# Ambientes virtuais e caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Variáveis de ambiente (mantém .env.example)
+.env
+!.env.example
+
+# Bancos SQLite locais
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Ferramentas, IDEs e SO
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
