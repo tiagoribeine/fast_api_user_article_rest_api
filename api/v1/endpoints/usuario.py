@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.exc import IntegrityError
 
-from secao06.models.usuario_model import UsuarioModel
+from models.usuario_model import UsuarioModel
 
 from secao06.schemas.usuario_schema import (
     UsuarioSchemaBase,
@@ -20,9 +20,9 @@ from secao06.schemas.usuario_schema import (
     UsuarioSchemaArtigos
 )
 
-from secao06.core.deps import get_session, get_current_user
-from secao06.core.security import gerar_hash_senha
-from secao06.core.auth import autenticar, criar_token_acesso
+from core.deps import get_session, get_current_user
+from core.security import gerar_hash_senha
+from core.auth import autenticar, criar_token_acesso
 
 router = APIRouter()
 

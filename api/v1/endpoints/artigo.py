@@ -3,11 +3,11 @@ from fastapi import APIRouter, status, Depends, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from secao06.models.artigo_model import ArtigoModel
-from secao06.models.usuario_model import UsuarioModel
-from secao06.schemas.artigo_schema import ArtigoSchema
-from secao06.core.deps import get_session, get_current_user
-from secao06.models import usuario_model
+from models.artigo_model import ArtigoModel
+from models.usuario_model import UsuarioModel
+from schemas.artigo_schema import ArtigoSchema
+from core.deps import get_session, get_current_user
+from models import usuario_model
 
 router = APIRouter()
 

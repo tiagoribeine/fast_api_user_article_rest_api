@@ -1,0 +1,6 @@
+sv_ip: 162.243.57.161
+
+cat <<'EOF' > /apps/fast_api_user_article_rest_api/.env
+DB_URL=sqlite+aiosqlite:///db.sqlite3
+JWT_SECRET=6zsGFCTEXx0154fHV0gRpHD0o_PpDk0R5P46GU_wFPY
+EOF

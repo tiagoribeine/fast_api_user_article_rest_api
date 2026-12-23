@@ -16,10 +16,10 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from secao06.core.auth import oauth2_schema
-from secao06.core.configs import settings
-from secao06.core.database import session
-from secao06.models.usuario_model import UsuarioModel
+from core.auth import oauth2_schema
+from core.configs import settings
+from core.database import session
+from models.usuario_model import UsuarioModel
 
 
 class TokenData(BaseModel):

@@ -17,10 +17,9 @@ from pytz import timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
-from secao06.core.configs import settings
-from secao06.core.security import verificar_senha
-
-from secao06.models.usuario_model import UsuarioModel
+from core.configs import settings
+from core.security import verificar_senha
+from models.usuario_model import UsuarioModel
 
 # Define o esquema OAuth2 Password Flow e informa ao FastAPI / Swagger / OpenAPI
 # qual URL gera o token de acesso.

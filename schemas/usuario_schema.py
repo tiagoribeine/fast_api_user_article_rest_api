@@ -10,7 +10,7 @@ from typing import List, Optional
 from pydantic import BaseModel, EmailStr
 
 # Importa o schema de saída de artigo para compor o usuário com seus artigos.
-from secao06.schemas.artigo_schema import ArtigoSchema
+from schemas.artigo_schema import ArtigoSchema
 
 class UsuarioSchemaBase(BaseModel):
     """

@@ -1,8 +1,8 @@
 import uvicorn
 from fastapi import FastAPI
 
-from secao06.core.configs import settings
-from secao06.api.v1.api import api_router
+from core.configs import settings
+from api.v1.api import api_router
 
 app = FastAPI(
     title = 'Curso API - Segurança',
