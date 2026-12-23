@@ -13,7 +13,7 @@ from sqlalchemy.exc import IntegrityError
 
 from models.usuario_model import UsuarioModel
 
-from secao06.schemas.usuario_schema import (
+from schemas.usuario_schema import (
     UsuarioSchemaBase,
     UsuarioSchemaCreate,
     UsuarioSchemaUp,
