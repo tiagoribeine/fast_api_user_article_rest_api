@@ -1,0 +1,39 @@
+# Ambientes virtuais e caches Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Git e documentação de repo
+.git/
+.gitignore
+.github/
+*.md
+
+# Segredos e configs locais (injete via --env-file / Compose / secrets)
+.env
+.env.*
+!.env.example
+
+# Banco local / artefatos de dev
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# IDEs e lixo de SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Artefatos de infra / deploy manual (se existirem na pasta)
+*.service
+nginx/
+docker-compose*.yml
