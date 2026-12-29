@@ -13,24 +13,25 @@ from sqlalchemy.ext.declarative import declarative_base
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
 class Settings(BaseSettings):
+
     # Prefixo padrão das rotas da API v1
     API_V1_STR: str = "/api/v1"
 
     # URL de conexão do banco; pode ser sobrescrita via variável de ambiente DB_URL
     DB_URL: str
 
+    RESET_DB: bool = False
+
     # Base declarativa do SQLAlchemy (útil se houver models fora do SQLModel)
     DBBaseModel: ClassVar[type] = declarative_base()
 
     """
-    Gera um segredo aleatório forte (256 bits / 32 bytes) em formato seguro para URL:
+    JWT Gerado através de:
 
     import secrets
     token: str = secrets.token_urlsafe(32)
     """
 
-    # Chave secreta usada para assinar e verificar JWTs.
-    # Em produção, NUNCA deixe um segredo fixo no código-fonte.
     JWT_SECRET: str
 
     # Algoritmo simétrico (HMAC-SHA256): usa a mesma JWT_SECRET para assinar e validar
