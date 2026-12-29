@@ -5,7 +5,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.configs import settings
 
+# Asynchronous database engine configured from application settings
 engine: AsyncEngine = create_async_engine(settings.DB_URL)
+
+# Session factory bound to the async engine; disables auto-commit/flush and keeps attributes after commit
 session: AsyncSession = sessionmaker(
     autocommit= False,
     autoflush = False,

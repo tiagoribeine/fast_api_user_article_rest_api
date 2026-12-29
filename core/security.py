@@ -1,38 +1,37 @@
-# Importa CryptContext da biblioteca passlib, usado para gerenciar algoritmos de hash de senhas
-# de forma centralizada e extensível (permitindo trocar ou aposentar algoritmos no futuro).
+# used to manage password hashing algorithms
 from passlib.context import CryptContext
 
-# Instancia o contexto de hashing configurando o 'bcrypt' como algoritmo principal.
-# O bcrypt é adequado para senhas porque:
-# 1) Gera um "salt" aleatório automaticamente para cada senha (mesma senha -> hashes diferentes);
-# 2) É propositalmente lento (fator de custo/rounds), dificultando ataques de força bruta.
+# Instantiates the hashing context configuring 'bcrypt' as the primary algorithm.
+# bcrypt is suitable for passwords because:
+# 1) It automatically generates a random salt for each password (same password -> different hashes);
+# 2) It is intentionally slow (cost factor/rounds), making brute-force attacks harder.
 CRIPTO = CryptContext(
     schemes=["bcrypt"],
-    # 'deprecated="auto"' marca esquemas antigos como obsoletos automaticamente caso você
-    # adicione novos algoritmos na lista "schemes" futuramente, permitindo re-hash no login.
+    # 'deprecated="auto"' automatically marks older schemes as deprecated if you
+    # add new algorithms to the "schemes" list later, enabling re-hashing on login.
     deprecated="auto",
 )
 
 
 def verificar_senha(
-    senha: str,  # Senha em texto puro digitada no momento do login
-    hash_senha: str,  # Hash salvo no banco (não é criptografia reversível; contém algoritmo, custo, salt e hash)
+    senha: str,  # Plain-text password entered at login
+    hash_senha: str,  # Hash stored in the database (not reversible encryption; contains algorithm, cost, salt, and hash)
 ) -> bool:
     """
-    Compara a senha em texto puro informada pelo usuário com o hash armazenado no banco.
-    Retorna True se a senha corresponder ao hash e False caso contrário.
+    Compares the plain-text password provided by the user against the hash stored in the database.
+    Returns True if the password matches the hash and False otherwise.
     """
-    # O passlib extrai o salt e o custo embutidos em 'hash_senha', aplica o mesmo cálculo
-    # à 'senha' informada e faz a comparação de forma segura contra timing attacks.
+    # passlib extracts the salt and cost embedded in 'hash_senha', applies the same calculation
+    # to the provided 'senha', and performs a timing-attack-safe comparison.
     return CRIPTO.verify(senha, hash_senha)
 
 
 def gerar_hash_senha(
-    senha: str,  # Senha em texto puro informada no cadastro (ou troca de senha)
+    senha: str,  # Plain-text password provided during registration (or password change)
 ) -> str:
     """
-    Gera e retorna o hash da senha para ser salvo no banco de dados.
+    Generates and returns the password hash to be saved in the database.
     """
-    # Gera um novo hash com salt aleatório a cada chamada e devolve a string formatada
-    # que será persistida na coluna de senha do usuário.
+    # Generates a new hash with a random salt on each call and returns the formatted string
+    # that will be persisted in the user's password column.
     return CRIPTO.hash(senha)

@@ -1,27 +1,27 @@
 """
-Schemas Pydantic de Usuário (`usuario_schema.py`).
+Pydantic schemas for User (`usuario_schema.py`).
 
-Define os contratos de entrada e saída da API para operações com usuários,
-separando leitura básica, criação (com senha), exibição com artigos e atualização.
+Defines the API input and output contracts for user operations,
+separating basic reads, creation (with password), display with articles, and updates.
 """
 
 from typing import List, Optional
 
 from pydantic import BaseModel, EmailStr
 
-# Importa o schema de saída de artigo para compor o usuário com seus artigos.
+# Imports the article output schema to compose the user with their articles.
 from schemas.artigo_schema import ArtigoSchema
 
 class UsuarioSchemaBase(BaseModel):
     """
-    Schema base com os campos comuns de usuário sem expor 'senha' nem 'artigos'.
-    Adequado para respostas simples (ex.: listar/buscar usuários sem hash de senha).
+    Base schema with common user fields without exposing 'senha' or 'artigos'.
+    Suitable for simple responses (e.g., listing/fetching users without password hashes).
     """
 
     id: Optional[int] = None
     nome: str
     sobrenome: str
-    # Valida automaticamente se o valor é um e-mail com formato válido
+    # Automatically validates that the value is a properly formatted email address
     email: EmailStr
     eh_admin: bool = False
 
@@ -31,23 +31,23 @@ class UsuarioSchemaBase(BaseModel):
 
 class UsuarioSchemaCreate(UsuarioSchemaBase):
     """
-    Schema usado na criação de usuário (POST /signup ou /usuarios).
-    Adiciona 'senha' em texto puro na entrada para gerar o hash no backend.
-    (Em rotas de criação, o response_model deve usar UsuarioSchemaBase para não devolver a senha.)
+    Schema used when creating a user (POST /signup or /usuarios).
+    Adds plain-text 'senha' on input so the backend can generate the hash.
+    (In creation routes, response_model should use UsuarioSchemaBase to avoid returning the password.)
     """
     senha: str
 
 
 class UsuarioSchemaArtigos(UsuarioSchemaBase):
     """
-    Estende UsuarioSchemaBase incluindo a lista de artigos associados ao usuário.
+    Extends UsuarioSchemaBase by including the list of articles associated with the user.
     """
     artigos: Optional[List[ArtigoSchema]] = None
 
 
 class UsuarioSchemaUp(UsuarioSchemaBase):
     """
-    Schema para atualização (PUT/PATCH) onde todos os campos são opcionais.
+    Schema for updates (PUT/PATCH) where all fields are optional.
     """
     nome: Optional[str] = None
     sobrenome: Optional[str] = None
