@@ -1,42 +1,43 @@
 from typing import List
 
-# BaseSettings lê variáveis de ambiente / .env automaticamente e valida os tipos
+# BaseSettings reads environment variables / .env automatically and validates types
 
 from typing import ClassVar
 from sqlalchemy.orm import declarative_base
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 
-# Cria a base declarativa para modelos ORM tradicionais do SQLAlchemy
+# Creates the declarative base for traditional SQLAlchemy ORM models
 from sqlalchemy.ext.declarative import declarative_base
 
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 
 class Settings(BaseSettings):
-    # Prefixo padrão das rotas da API v1
+
+    # Default prefix for API v1 routes
     API_V1_STR: str = "/api/v1"
 
-    # URL de conexão do banco; pode ser sobrescrita via variável de ambiente DB_URL
+    # Database connection URL; can be overridden via the DB_URL environment variable
     DB_URL: str
 
-    # Base declarativa do SQLAlchemy (útil se houver models fora do SQLModel)
+    RESET_DB: bool = False
+
+    # SQLAlchemy declarative base (useful if there are models outside SQLModel)
     DBBaseModel: ClassVar[type] = declarative_base()
 
     """
-    Gera um segredo aleatório forte (256 bits / 32 bytes) em formato seguro para URL:
+    JWT generated via:
 
     import secrets
     token: str = secrets.token_urlsafe(32)
     """
 
-    # Chave secreta usada para assinar e verificar JWTs.
-    # Em produção, NUNCA deixe um segredo fixo no código-fonte.
     JWT_SECRET: str
 
-    # Algoritmo simétrico (HMAC-SHA256): usa a mesma JWT_SECRET para assinar e validar
+    # Symmetric algorithm (HMAC-SHA256): uses the same JWT_SECRET to sign and validate
     ALGORITHM: str = "HS256"
 
-    # Tempo de expiração do token em minutos (60s/h * 24h * 7 dias = 1 semana)
+    # Token expiration time in minutes (60s/h * 24h * 7 days = 1 week)
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
 
     model_config = SettingsConfigDict(
@@ -46,5 +47,5 @@ class Settings(BaseSettings):
     )
 
 
-# Instância única de configuração importada pelo restante do projeto
+# Singleton configuration instance imported by the rest of the project
 settings: Settings = Settings()

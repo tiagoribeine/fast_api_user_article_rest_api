@@ -1,11 +1,11 @@
 """
-Dependências de sessão de banco e autenticação de usuário (FastAPI Depends).
+Database session and user authentication dependencies (FastAPI Depends).
 
-Responsabilidades deste script:
-- Define TokenData para representar os dados extraídos do payload do JWT.
-- Fornece get_session(), um generator assíncrono que abre e fecha a AsyncSession por requisição.
-- Fornece get_current_user(), que lê o Bearer token, valida assinatura/expiração do JWT,
-  busca o usuário no banco e retorna a instância autenticada (ou lança 401 Unauthorized).
+Responsibilities of this script:
+- Define TokenData to represent the data extracted from the JWT payload.
+- Provide get_session(), an async generator that opens and closes an AsyncSession per request.
+- Provide get_current_user(), which reads the Bearer token, validates JWT signature/expiration,
+  queries the database for the user, and returns the authenticated instance (or raises 401 Unauthorized).
 """
 
 from typing import AsyncGenerator, Optional
@@ -23,15 +23,15 @@ from models.usuario_model import UsuarioModel
 
 
 class TokenData(BaseModel):
-    """Schema auxiliar para armazenar o identificador ('sub') extraído do token."""
+    """Helper schema to store the identifier ('sub') extracted from the token."""
 
     username: Optional[str] = None
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:
     """
-    Cria uma sessão assíncrona do SQLAlchemy para a requisição e garante o fechamento
-    ao final, mesmo se ocorrer exceção durante o processamento da rota.
+    Creates an asynchronous SQLAlchemy session for the request and ensures it is closed
+    at the end, even if an exception occurs while processing the route.
     """
     db_session: AsyncSession = session()
     try:
@@ -45,8 +45,8 @@ async def get_current_user(
     token: str = Depends(oauth2_schema),
 ) -> UsuarioModel:
     """
-    Decodifica e valida o JWT recebido, localiza o usuário correspondente no banco
-    e retorna o objeto UsuarioModel. Em qualquer falha de validação, retorna HTTP 401.
+    Decodes and validates the incoming JWT, locates the corresponding user in the database,
+    and returns the UsuarioModel object. On any validation failure, returns HTTP 401.
     """
     credential_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
